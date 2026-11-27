@@ -2,3 +2,4 @@
 2026-10-17T11:34:02Z 0006-backfill-ticket-kind (bridle 0.7.6): Give every ticket without a `kind:` the kind of its task row, else `chore` (ticket v3dk). every ticket already has a kind; no files changed
 2026-10-17T11:34:02Z 0007-gitignore-agent-site (bridle 0.7.6): Add `.agent-site/` (throwaway dev sites) to .gitignore (ticket tgxy). added .agent-site/ to .gitignore; files: .gitignore
 2026-11-14T12:05:21Z 0008-gitignore-bridle-tmp (bridle 0.8.0): Add `.bridle/tmp/` (agent scratch) to .gitignore (ticket 6wff). added .bridle/tmp/ to .gitignore; files: .gitignore
+2026-11-27T15:09:10Z 0009-gitignore-review-documents (bridle 0.8.1): Add `.bridle/review-documents.txt` (the review list) to .gitignore (ticket v54x). added .bridle/review-documents.txt to .gitignore; files: .gitignore

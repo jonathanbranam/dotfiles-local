@@ -12,3 +12,4 @@
 .claude/.bridle-sync-hooks.json
 .agent-site/
 .bridle/tmp/
+.bridle/review-documents.txt
