@@ -42,3 +42,8 @@ allowed_tools     = ["Bash(bridle *)", "Bash(git log*)", "Bash(git diff*)", "Bas
 autostart         = false
 resume_on_restart = true
 max_budget_usd    = 20.0
+
+# Context steps for the aide and advisor sessions (the human, 2026-12-23): notice; hand over and
+# restart; past due; forced restart. bridle v0.8.5 reads this per project only.
+[sessions]
+warn = ["200k", "250k", "275k", "300k"]
