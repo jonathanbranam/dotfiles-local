@@ -4,10 +4,13 @@ title = "tmux: an orderly shutdown saves an empty session over the good one"
 kind = "fix"
 state = "pending"
 created_at = "2026-12-29T17:18:28.464Z"
-updated_at = "2026-12-29T17:19:20.683351638Z"
+updated_at = "2026-12-29T17:21:35.338116493Z"
 created_by = "external:orchestrator"
 watchers = ["external:orchestrator"]
+ticket = "vy2q"
 +++
+
+docs/tickets/open/tmux-empty-save-vy2q.md
 
 submitted by external:orchestrator
 
