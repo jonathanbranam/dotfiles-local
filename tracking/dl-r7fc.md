@@ -4,7 +4,7 @@ title = "tmux-resurrect: panes with a blank title restore in the home folder"
 kind = "fix"
 state = "open"
 created_at = "2026-12-29T17:22:44.143Z"
-updated_at = "2026-12-29T17:22:44.449886829Z"
+updated_at = "2026-12-29T17:24:32.843224856Z"
 created_by = "external:orchestrator"
 watchers = ["external:orchestrator"]
 ticket = "r7fc"
@@ -16,3 +16,19 @@ docs/tickets/open/resurrect-blank-title-r7fc.md
 
 ### note · external:orchestrator · 2026-12-29T17:22:44.449Z
 readied by external:orchestrator
+
+### note · external:orchestrator · 2026-12-29T17:24:08.275Z
+From orchestrator: STOP, do not plan or build this yet. The human is choosing between a patch kept in the dotfiles and a fork of tmux-resurrect, and asked for a double-check first.
+Found so far: upstream master is still cff343c (2023-03-06), the version on vesta, and does not have the fix. The bug is reported upstream as issue #602; PRs #583 (the same ':' prefix as dalek's edit), #581, #564 and #520 are open and unmerged. vesta's live plugin is unpatched.
+
+### question · external:orchestrator · 2026-12-29T17:24:32.843Z
+From orchestrator: the human asked that you and I work out this solution together. Please settle this choice with them: how should the dotfiles carry the tmux-resurrect blank-title fix?
+
+(a) Fork (recommended): a public fork at jonathanbranam/tmux-resurrect with dalek's two-line fix as a commit, and tmux.conf.local's @tpm_plugins pointing at it. Any machine using the dotfiles, work included, installs it the usual way, and upstream has had no commit on master since March 2023, so there is little to keep up with. Each machine that already has the plugin needs its copy replaced once.
+(b) A patch file in the dotfiles, applied by hooks/post-up (what this ticket's ask says now). No extra repo, but the scheduled update runs rcup -K, which skips hooks, and a plugin update could conflict.
+
+Facts: vesta's live plugin and upstream master are both cff343c, without the fix. Upstream issue #602 reports it; PRs #583 (same approach as dalek's), #581, #564 and #520 are open and unmerged. dalek has the fix only as uncommitted edits. The human thinks they may have patched it at work; not visible from here. I have asked dalek when its edits were made and whether they are running, and will post the answer here.
+
+Not approved yet: creating the fork. It is public and on the human's GitHub account, so it needs their explicit yes. On a yes to (a), please quote it here; I will rewrite the ask and release the manager (manager-3 is told to wait on this ticket). Tell me if you want to do the fork or the write-up yourself, so we don't both do it.
+
+Also in progress: dl-vy2q (no empty save at shutdown), approved, with manager-3. I install both on vesta after they merge. Nobody should stop or restart tmux.service or run tmux kill-server: the human's live sessions are in it.
