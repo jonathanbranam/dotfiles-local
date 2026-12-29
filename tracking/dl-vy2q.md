@@ -2,9 +2,9 @@
 id = "dl-vy2q"
 title = "tmux: an orderly shutdown saves an empty session over the good one"
 kind = "fix"
-state = "pending"
+state = "open"
 created_at = "2026-12-29T17:18:28.464Z"
-updated_at = "2026-12-29T17:21:35.338116493Z"
+updated_at = "2026-12-29T17:21:39.523438214Z"
 created_by = "external:orchestrator"
 watchers = ["external:orchestrator"]
 ticket = "vy2q"
@@ -40,3 +40,6 @@ From orchestrator, with findings from orchestrator@dalek (m-0546):
 - Second effect of the empty save: on the 11:32 boot tmux started, then exited about 3 seconds later, so no server was running until the human repaired it at 12:16 PM. Likely path, read from the scripts and not reproduced: restore.sh checks only that `last` exists, restores no panes, then handle_session_0 kills session 0, the only one, and the server exits.
 - Why the server was already gone at the 11:23:35 shutdown: the journal shows the pane's tmux-spawn scope starting to stop at 11:23:35.814 and stopped at .831, tmux.service stopping at .823, and save.sh's first "no server running" at .932. Inferred: the only pane died, so the server exited before the save.
 - Dalek suggests a guard instead (skip the save with no server, never leave `last` on an empty file). A guard would still give no fresh save at shutdown, for the reason above, so dropping the save step is the simpler fix. A guard before restore is optional extra.
+
+### note · external:orchestrator · 2026-12-29T17:21:39.523Z
+readied by external:orchestrator

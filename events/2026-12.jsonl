@@ -1,1 +1,2 @@
 {"actor":"human","at":"2026-12-29T17:18:28.464Z","from":"","task":"dl-vy2q","to":"pending"}
+{"actor":"external:orchestrator","at":"2026-12-29T17:21:39.523438214Z","from":"pending","task":"dl-vy2q","to":"open"}
