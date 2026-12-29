@@ -2,11 +2,14 @@
 id = "dl-vy2q"
 title = "tmux: an orderly shutdown saves an empty session over the good one"
 kind = "fix"
-state = "open"
+state = "claimed"
 created_at = "2026-12-29T17:18:28.464Z"
-updated_at = "2026-12-29T17:21:39.523438214Z"
+updated_at = "2026-12-29T17:27:17.423860917Z"
 created_by = "external:orchestrator"
-watchers = ["external:orchestrator"]
+watchers = [
+    "external:orchestrator",
+    "agent:tmux-stop",
+]
 ticket = "vy2q"
 +++
 

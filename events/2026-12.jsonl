@@ -2,3 +2,4 @@
 {"actor":"external:orchestrator","at":"2026-12-29T17:21:39.523438214Z","from":"pending","task":"dl-vy2q","to":"open"}
 {"actor":"human","at":"2026-12-29T17:22:44.143Z","from":"","task":"dl-r7fc","to":"pending"}
 {"actor":"external:orchestrator","at":"2026-12-29T17:22:44.449886829Z","from":"pending","task":"dl-r7fc","to":"open"}
+{"actor":"agent:manager-3","at":"2026-12-29T17:27:11.900555498Z","from":"open","task":"dl-vy2q","to":"planned"}
