@@ -3,3 +3,4 @@
 {"actor":"human","at":"2026-12-29T17:22:44.143Z","from":"","task":"dl-r7fc","to":"pending"}
 {"actor":"external:orchestrator","at":"2026-12-29T17:22:44.449886829Z","from":"pending","task":"dl-r7fc","to":"open"}
 {"actor":"agent:manager-3","at":"2026-12-29T17:27:11.900555498Z","from":"open","task":"dl-vy2q","to":"planned"}
+{"actor":"agent:tmux-stop","at":"2026-12-29T17:28:14.234051798Z","from":"claimed","task":"dl-vy2q","to":"built"}

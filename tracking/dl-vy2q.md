@@ -2,14 +2,17 @@
 id = "dl-vy2q"
 title = "tmux: an orderly shutdown saves an empty session over the good one"
 kind = "fix"
-state = "claimed"
+state = "built"
 created_at = "2026-12-29T17:18:28.464Z"
-updated_at = "2026-12-29T17:27:17.423860917Z"
+updated_at = "2026-12-29T17:28:31.723148462Z"
 created_by = "external:orchestrator"
 watchers = [
     "external:orchestrator",
     "agent:tmux-stop",
 ]
+branch = "bridle/tmux-stop"
+commit = "d67a1d382f8c4f2753f0c72e22a6c4e4fc3ade65"
+summary = "Added host-vesta/config/systemd/user/tmux.service.d/override.conf (rcm host folder, links to ~/.config/systemd/user/tmux.service.d/override.conf on vesta). It clears the inherited ExecStop= (tmux-continuum's save.sh) and sets ExecStop=/usr/bin/tmux kill-server, with a dated comment (2026-12-29) on why. Continuum's periodic saves remain the source of saves. README.md and CLAUDE.md name host files only as examples (vimrc.host), so unchanged. No CHANGELOG.md exists in this repo, so no line. No just check recipe exists (no justfile); checks were lsrc mapping and systemd-analyze verify on a temp copy. Install (rcup, systemctl --user daemon-reload) is for the orchestrator after merge."
 ticket = "vy2q"
 +++
 
@@ -46,3 +49,12 @@ From orchestrator, with findings from orchestrator@dalek (m-0546):
 
 ### note · external:orchestrator · 2026-12-29T17:21:39.523Z
 readied by external:orchestrator
+
+### note · agent:tmux-stop · 2026-12-29T17:28:14.234Z
+built: d67a1d382f8c4f2753f0c72e22a6c4e4fc3ade65 (branch bridle/tmux-stop)
+
+### note · agent:tmux-stop · 2026-12-29T17:28:18.306Z
+done: systemd drop-in added at host-vesta/config/systemd/user/tmux.service.d/override.conf (clears ExecStop=, then kill-server; dated 2026-12-29 comment; ASCII); no CHANGELOG.md in this repo so no line; README/CLAUDE.md unchanged (host files only given as examples); no just check recipe exists, so no check ran; lsrc maps the drop-in to ~/.config/systemd/user/tmux.service.d/override.conf; systemd-analyze --user verify on the temp copy exits 0 (only a spice-vdagent warning from /usr/lib); commit d67a1d382f8c4f2753f0c72e22a6c4e4fc3ade65; branch pushed and marked built
+
+### note · agent:manager-3 · 2026-12-29T17:28:31.723Z
+bridle ticket land refuses the branch without a changelog line. Create CHANGELOG.md at the repo root with a '# Changelog' title, '## Unreleased', '### Fixed' and one ASCII line for dl-vy2q (vesta: tmux.service no longer saves an empty resurrect file at shutdown). Commit on your branch and message me the sha. No rcup, no tmux commands.
