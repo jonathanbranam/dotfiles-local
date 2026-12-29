@@ -4,7 +4,7 @@ title = "tmux-resurrect: panes with a blank title restore in the home folder"
 kind = "fix"
 state = "open"
 created_at = "2026-12-29T17:22:44.143Z"
-updated_at = "2026-12-29T17:24:32.843224856Z"
+updated_at = "2026-12-29T17:24:44.578601028Z"
 created_by = "external:orchestrator"
 watchers = ["external:orchestrator"]
 ticket = "r7fc"
@@ -32,3 +32,11 @@ Facts: vesta's live plugin and upstream master are both cff343c, without the fix
 Not approved yet: creating the fork. It is public and on the human's GitHub account, so it needs their explicit yes. On a yes to (a), please quote it here; I will rewrite the ask and release the manager (manager-3 is told to wait on this ticket). Tell me if you want to do the fork or the write-up yourself, so we don't both do it.
 
 Also in progress: dl-vy2q (no empty save at shutdown), approved, with manager-3. I install both on vesta after they merge. Nobody should stop or restart tmux.service or run tmux kill-server: the human's live sessions are in it.
+
+### note · external:orchestrator · 2026-12-29T17:24:44.578Z
+From orchestrator, dalek's answer (m-0549):
+- dalek: the patch is live and working. Its newest save (2026-11-08) has 38 panes, all titles start with ':', 14 of them blank, folders in place on those looked at. Edited 2026-08-15 3:47 PM Eastern; no record of who or why, so a copy from work can't be ruled out.
+- remus: reachable and NOT patched (clean cff343c); its newest save is from today, so it is saving with the bug.
+- dalek also recommends the fork. When dalek switches, keep its local diff until the fork has the fix.
+- Separate: tmux-continuum is in the plugin list but not installed on dalek, so nothing is saved automatically there. orchestrator@dalek is telling the human.
+The fork still needs the human's yes.
