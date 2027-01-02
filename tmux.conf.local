@@ -108,10 +108,13 @@ bind -T copy-mode-vi PageUp            send-keys -X page-up
 # set -g @plugin 'tmux-plugins/tmux-resurrect'
 
 # Alternative required since sourcing separate file with thoughtbot:
+# 2027-01-02 (dl-r7fc): resurrect comes from our fork, which keeps a pane with a
+# blank title from restoring in the home folder. A machine that already has the
+# plugin must switch its clone by hand (README.md, "tmux-resurrect fork").
 set -g @tpm_plugins '              \
   tmux-plugins/tpm                 \
   tmux-plugins/tmux-sensible       \
-  tmux-plugins/tmux-resurrect      \
+  jonathanbranam/tmux-resurrect    \
   tmux-plugins/tmux-pain-control   \
   tmux-plugins/tmux-continuum      \
 '

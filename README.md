@@ -56,6 +56,26 @@ lsrc | grep dotfiles-local | head                             # optional: list w
 
 `~/.rcrc` should link to `~/dotfiles-local/host-dalek/rcrc`, and `~/.vimrc.host` to `host-dalek/vimrc.host`.
 
+## tmux-resurrect fork
+
+`tmux.conf.local` installs [jonathanbranam/tmux-resurrect](https://github.com/jonathanbranam/tmux-resurrect),
+which fixes panes with a blank title restoring in the home folder. tpm skips a plugin whose folder already
+exists, so a machine that had the upstream plugin keeps its old clone. Point that clone at the fork:
+
+```
+cd ~/.tmux/plugins/tmux-resurrect
+git remote set-url origin https://github.com/jonathanbranam/tmux-resurrect
+git fetch origin
+git merge --ff-only origin/master
+```
+
+If the merge refuses because of local edits to `scripts/save.sh` and `scripts/restore.sh` (an earlier hand
+patch), first check that the fork has the fix (`git log origin/master -3`), then drop the edits with
+`git checkout -- scripts/save.sh scripts/restore.sh` and merge again. No tmux restart is needed.
+
+Saves made before the switch still have the shifted fields: put any misplaced panes back in their folders,
+then save again (`prefix` + `Ctrl-s`) before the next restart.
+
 ## Auto-update
 
 vesta (the NUC) needs no job: its `$HOME` links into the bridle clone, which bridle keeps current. Other machines (Dalek
