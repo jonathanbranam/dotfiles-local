@@ -13,53 +13,44 @@ related: [dl-vy2q]
 
 ## The ask
 
-tmux-resurrect restores a pane whose title is blank in the home folder instead of its project folder. On vesta, 2026-12-29, 9 panes came back in the wrong place. The human: "it reminds me of a [bug] we found and fixed in tmux resurrect already. That bug should be fixed and applied here in this machine. [...] It should be in dotfiles setup".
+tmux-resurrect restores a pane whose title is blank in the home folder instead of its project folder. Fix it on all three machines (dalek, remus, vesta) through a fork of the plugin that the dotfiles install.
+
+The human, 2026-12-29: "it reminds me of a [bug] we found and fixed in tmux resurrect already. That bug should be fixed and applied here in this machine. [...] It should be in dotfiles setup". 2027-01-02: "let's figure out how to get this fixed globally. [...] This needs to apply to all three machines: dalek, remus, vesta". And on the fork, 2027-01-02 (via aide): "yes, I approve a public fork. I have created it at https://github.com/jonathanbranam/tmux-resurrect".
 
 Cause: the save file is tab-separated and bash `read` with IFS=tab merges consecutive tabs, so a blank title shifts every later field by one and the folder is read as the title.
 
-The earlier fix exists only as uncommitted edits in dalek's ~/.tmux/plugins/tmux-resurrect (orchestrator@dalek, m-0548). It was never in the dotfiles. The patch:
+### Part 1: the fix, as one commit for the fork
 
-```diff
-diff --git a/scripts/restore.sh b/scripts/restore.sh
-index 1a5e3f9..7fd48a2 100755
---- a/scripts/restore.sh
-+++ b/scripts/restore.sh
-@@ -176,6 +176,7 @@ new_pane() {
- restore_pane() {
- 	local pane="$1"
- 	while IFS=$d read line_type session_name window_number window_active window_flags pane_index pane_title dir pane_active pane_command pane_full_command; do
-+		pane_title="$(remove_first_char "$pane_title")"
- 		dir="$(remove_first_char "$dir")"
- 		pane_full_command="$(remove_first_char "$pane_full_command")"
- 		if [ "$session_name" == "0" ]; then
-diff --git a/scripts/save.sh b/scripts/save.sh
-index 01edcde..ad9d6ff 100755
---- a/scripts/save.sh
-+++ b/scripts/save.sh
-@@ -39,7 +39,7 @@ pane_format() {
- 	format+="${delimiter}"
- 	format+="#{pane_index}"
- 	format+="${delimiter}"
--	format+="#{pane_title}"
-+	format+=":#{pane_title}"
- 	format+="${delimiter}"
- 	format+=":#{pane_current_path}"
- 	format+="${delimiter}"
-```
+The fork's only branch, master, is at cff343c (same as upstream). Clone it over https into a new folder, /tmp/dl-r7fc/tmux-resurrect, and commit there on master:
 
-Checked by the orchestrator in a scratch clone: it applies cleanly to vesta's plugin version (cff343c) and both scripts pass `bash -n`; blank and non-blank titles parse correctly. No full save and restore was run.
+- `scripts/save.sh`, pane_format: `format+="#{pane_title}"` becomes `format+=":#{pane_title}"`.
+- `scripts/restore.sh`, restore_pane: first line of the read loop, `pane_title="${pane_title#:}"`. Not remove_first_char (dalek's uncommitted edit uses it): that cuts the first character off the titles in old saves.
 
-Fix: keep the patch file in this repo and add a small script, called from `hooks/post-up`, that applies it to ~/.tmux/plugins/tmux-resurrect. The script must:
-- do nothing when the plugin is not installed or the patch is already applied (`git apply --reverse --check`), as on dalek;
-- warn and change nothing when the patch no longer applies, and never fail rcup;
-- still let `claude-settings-sync` run (post-up currently ends in `exec`).
+Nothing else in the fork changes. The worker does not push it: put the commit hash and the folder on this thread. The orchestrator reviews the commit and pushes it to the fork's master.
 
-Rejected: a fork of the plugin (one more repo to maintain for a two-line change).
+### Part 2: the dotfiles
 
-Not covered: the scheduled dotfiles update runs `rcup -K`, which skips hooks, so each machine needs one manual rcup. A plugin update may conflict with the local edit; note both in the README.
+- `tmux.conf.local`, `@tpm_plugins`: `tmux-plugins/tmux-resurrect` becomes `jonathanbranam/tmux-resurrect`. Keep the columns lined up.
+- `CHANGELOG.md`, Unreleased / Fixed: one line.
+- README, where it covers tmux (or a short note if it does not): a machine that already has the plugin keeps its old clone, because tpm skips a plugin whose folder exists; give the commands that point the clone at the fork.
 
-Do NOT touch the live plugin, stop or restart tmux.service, or run `tmux kill-server`: the human's live sessions are in it. The orchestrator installs it after the merge. Test on a clone in a scratch folder.
+### Check: a full save and restore on a scratch tmux server
 
-Check: on a scratch clone the script applies the patch, a second run changes nothing, a conflicting clone gives a warning and exit 0, and a missing plugin is silent.
+Never on the live server: the human's sessions are in it. Nobody stops or restarts tmux.service, runs `tmux kill-server`, or touches ~/.tmux/plugins or the real save folder.
 
-Install note: old saves have titles without the leading colon; restoring one with the patch cuts the first character off non-blank titles. Make a new save right after installing. Model: Sonnet.
+- Unset TMUX and TMUX_PANE, and set HOME, XDG_DATA_HOME and TMUX_TMPDIR to folders under /tmp/dl-r7fc, with a minimal tmux.conf of its own. The plugin's scripts call plain `tmux`, so start them from inside the scratch server (`tmux run-shell`, or a pane), and first check that `tmux display -p '#{socket_path}'` there is the scratch socket.
+- Set up panes with blank and non-blank titles in different folders, one blank-title pane running a program resurrect restores (for example `less <file>`). Save, end the scratch sessions with `kill-session`, start a fresh scratch server, restore.
+- Expect: each pane back in its folder with its title, and the blank-title pane's program running again.
+- Do the same once with the unfixed cff343c, to show the test catches the bug.
+- Old save: a save made by cff343c with only non-blank titles restores under the fix with titles whole.
+- Post the result on this thread.
+
+### Order and install
+
+1. Worker: both parts and the check. 2. Orchestrator: review and push the fork commit. 3. Manager: land the dotfiles branch, after the orchestrator says the fork has the fix. 4. Each machine's orchestrator (vesta, remus, dalek) installs: pull the dotfiles, point the existing plugin clone at the fork, put misplaced panes back in their folders, make a new save before the next restart, check that save. dalek keeps its uncommitted edits until the fork has the fix.
+
+Old saves with blank titles stay wrong with any fix (the shift is already in the file), hence the new save.
+
+Rejected: a patch file in this repo applied by hooks/post-up. The scheduled update runs `rcup -K`, which skips hooks, and a plugin update could conflict with the local edit.
+
+Related upstream: issue #602; PRs #583 (same ':' prefix), #581, #564, #520, all unmerged. Model: Sonnet.
