@@ -4,7 +4,7 @@ title = "git: shared ignores and a tracked git identity per machine"
 kind = "fix"
 state = "integrated"
 created_at = "2027-01-02T15:32:08.768Z"
-updated_at = "2027-01-02T15:42:42.780097182Z"
+updated_at = "2027-01-02T15:43:17.262892020Z"
 created_by = "external:aide"
 watchers = [
     "external:aide",
@@ -61,3 +61,6 @@ split off dl-rkcy: CLAUDE.md layout line for gitconfig.host (left out of dl-73em
 
 ### note · external:orchestrator · 2027-01-02T15:42:42.780Z
 From orchestrator: reviewed 080ba03, good to land without the CLAUDE.md line (nobody works around the hook; the line follows when the hook is fixed). One effect to know: gitconfig.local no longer carries a default [user], so a machine without a host-<name>/gitconfig.host has no git identity from the dotfiles. The three home machines are covered; if the work machine uses this repo, it needs its own file (or a [user] block elsewhere) before it pulls.
+
+### note · external:orchestrator · 2027-01-02T15:43:17.262Z
+From orchestrator: rolled out on vesta: ~/.gitconfig.host linked (only that file, no full rcup), [user] block removed from thoughtbot's gitconfig (it was that clone's only edit), name and email unchanged and read from ~/.gitconfig.host, the ignores work in a scratch repo, both clones clean. Steps sent to orchestrator@remus and orchestrator@dalek.
