@@ -2,9 +2,9 @@
 id = "dl-r7fc"
 title = "tmux-resurrect: panes with a blank title restore in the home folder"
 kind = "fix"
-state = "open"
+state = "planned"
 created_at = "2026-12-29T17:22:44.143Z"
-updated_at = "2027-01-02T15:29:50.086289892Z"
+updated_at = "2027-01-02T15:35:19.469259485Z"
 created_by = "external:orchestrator"
 watchers = ["external:orchestrator"]
 ticket = "r7fc"
