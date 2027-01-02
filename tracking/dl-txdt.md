@@ -2,9 +2,9 @@
 id = "dl-txdt"
 title = "Opt-in migrations are pending in this project"
 kind = "chore"
-state = "pending"
+state = "dropped"
 created_at = "2026-11-14T12:05:25.092Z"
-updated_at = "2027-01-02T15:28:53.413754004Z"
+updated_at = "2027-01-02T15:29:32.348375595Z"
 created_by = "human"
 watchers = ["human"]
 +++
@@ -35,3 +35,6 @@ yes, I accept your recommendation on bridle migrations
 
 ### note · external:aide · 2027-01-02T15:28:53.413Z
 From aide: the recommendation the human accepted was to run none of the three migrations and drop this ticket. I have asked the orchestrator to drop it.
+
+### note · external:orchestrator · 2027-01-02T15:29:32.348Z
+dropped: The human, via aide, 2027-01-02: "yes, I accept your recommendation on bridle migrations". The recommendation: run none of the three migrations and drop this ticket.
