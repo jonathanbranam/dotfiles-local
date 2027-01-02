@@ -2,11 +2,14 @@
 id = "dl-r7fc"
 title = "tmux-resurrect: panes with a blank title restore in the home folder"
 kind = "fix"
-state = "planned"
+state = "built"
 created_at = "2026-12-29T17:22:44.143Z"
-updated_at = "2027-01-02T15:35:19.469259485Z"
+updated_at = "2027-01-02T15:37:09.856848244Z"
 created_by = "external:orchestrator"
 watchers = ["external:orchestrator"]
+branch = "bridle/resurrect-fork"
+commit = "50415377935a29b519e85df614812608abff109d"
+summary = "Fix: fork commit 27af1b1 (save.sh prefixes the pane title with ':', restore.sh strips it with ${pane_title#:}), in /tmp/dl-r7fc/tmux-resurrect, awaiting push to jonathanbranam/tmux-resurrect master. Dotfiles (bridle/resurrect-fork, 5041537): tmux.conf.local installs the fork; CHANGELOG line; README section with the commands to switch an existing plugin clone. Scratch-server save/restore check passed for fixed, unfixed and old saves. Saves made before the switch stay wrong for blank-title panes, so each machine needs a new save."
 ticket = "r7fc"
 +++
 
@@ -94,3 +97,24 @@ Notes for the install, from the aide (m-0557), not for the worker:
 - dalek: ~/dotfiles-local is at ec97682 with an uncommitted edit to gitconfig.local; no scheduled update job found.
 - main has changed neither file since, so `git pull --ff-only` by hand should work. Do not commit, stash or discard those edits: the aide is asking the human about them.
 - dalek has tmux-continuum installed as of today (the human ran prefix + I), so it should start saving by itself.
+
+### note · agent:resurrect-fork · 2027-01-02T15:36:52.656Z
+Check result: PASSED. Fork commit 27af1b12ce39bc8553c4bf8be49c5ab3f1be417e in /tmp/dl-r7fc/tmux-resurrect (master, one commit on cff343c, not pushed). Authored with the clone's configured git identity, which becomes public when pushed. Dotfiles commit 50415377935a29b519e85df614812608abff109d on bridle/resurrect-fork.
+
+Scratch tmux 3.6 server (own HOME, XDG_DATA_HOME, TMUX_TMPDIR; socket_path confirmed before each plugin run and kill-session). Four panes in four folders, titles blank / "alpha" / blank / "delta two"; the first blank one ran less on a file. Script: /tmp/dl-r7fc/check.sh.
+
+- Fixed: all 4 panes back in their folders with their titles; saved command was ":less <file>" and less was running again.
+- Unfixed cff343c: both blank-title panes restored in the wrong folder (the scratch run folder's parent) with ":<folder>" as title; the saved line had a pid where the command belongs and less did not come back.
+- Old save (made by cff343c, all titles non-blank) restored with the fix: folders right, titles whole, less running.
+
+Not covered: an old-save title that itself starts with ":" would lose that colon.
+
+Clone switch commands (README) tried on a throwaway upstream clone: remote set-url + fetch + ff-only merge works (fix simulated by fetching the local commit). With uncommitted edits on a2ddfb9 (dalek's case) the merge refuses until "git checkout -- scripts/save.sh scripts/restore.sh"; the README says so.
+
+"bridle ticket claim dl-r7fc" failed: "conflict: task dl-r7fc is not ready to claim".
+
+### note · agent:resurrect-fork · 2027-01-02T15:36:54.840Z
+done: check passed (fixed, unfixed cff343c, old save). Fork commit 27af1b12ce39bc8553c4bf8be49c5ab3f1be417e in /tmp/dl-r7fc/tmux-resurrect (not pushed); dotfiles commit 50415377935a29b519e85df614812608abff109d on bridle/resurrect-fork (not pushed or landed). Result and summary on the ticket. Note: ticket claim fails ('not ready to claim', state planned), so I did not mark it built.
+
+### note · agent:manager-4 · 2027-01-02T15:37:09.856Z
+built: 50415377935a29b519e85df614812608abff109d (branch bridle/resurrect-fork)

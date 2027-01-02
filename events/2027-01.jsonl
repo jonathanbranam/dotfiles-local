@@ -3,3 +3,4 @@
 {"actor":"human","at":"2027-01-02T15:32:08.768Z","from":"","task":"dl-73em","to":"pending"}
 {"actor":"external:aide","at":"2027-01-02T15:32:09.151467599Z","from":"pending","task":"dl-73em","to":"open"}
 {"actor":"agent:manager-4","at":"2027-01-02T15:35:19.469259485Z","from":"open","task":"dl-r7fc","to":"planned"}
+{"actor":"agent:manager-4","at":"2027-01-02T15:37:09.856848244Z","from":"planned","task":"dl-r7fc","to":"built"}
