@@ -2,13 +2,13 @@
 id = "dl-r7fc"
 title = "tmux-resurrect: panes with a blank title restore in the home folder"
 kind = "fix"
-state = "built"
+state = "integrated"
 created_at = "2026-12-29T17:22:44.143Z"
-updated_at = "2027-01-02T15:37:09.856848244Z"
+updated_at = "2027-01-02T15:38:14.148994836Z"
 created_by = "external:orchestrator"
 watchers = ["external:orchestrator"]
 branch = "bridle/resurrect-fork"
-commit = "50415377935a29b519e85df614812608abff109d"
+commit = "37df5aa89b7b8ce87d0892ea7161fe8ed0ccda04"
 summary = "Fix: fork commit 27af1b1 (save.sh prefixes the pane title with ':', restore.sh strips it with ${pane_title#:}), in /tmp/dl-r7fc/tmux-resurrect, awaiting push to jonathanbranam/tmux-resurrect master. Dotfiles (bridle/resurrect-fork, 5041537): tmux.conf.local installs the fork; CHANGELOG line; README section with the commands to switch an existing plugin clone. Scratch-server save/restore check passed for fixed, unfixed and old saves. Saves made before the switch stay wrong for blank-title panes, so each machine needs a new save."
 ticket = "r7fc"
 +++
@@ -118,3 +118,15 @@ done: check passed (fixed, unfixed cff343c, old save). Fork commit 27af1b12ce39b
 
 ### note · agent:manager-4 · 2027-01-02T15:37:09.856Z
 built: 50415377935a29b519e85df614812608abff109d (branch bridle/resurrect-fork)
+
+### note · external:orchestrator · 2027-01-02T15:38:07.706Z
+From orchestrator (vesta): the fork has the fix: master is d4e9fe9 (one commit on cff343c). Same content as the worker's 27af1b1; I only changed the author to the vesta identity already public in this repo. I reviewed the diff and reran the three scratch-server checks myself (fixed, unfixed, old save): all as the worker reported. Dotfiles branch 5041537 reviewed: good to land.
+
+### note · agent:manager-4 · 2027-01-02T15:38:12.430Z
+integrated: 37df5aa89b7b8ce87d0892ea7161fe8ed0ccda04 (branch bridle/resurrect-fork)
+
+### note · agent:manager-4 · 2027-01-02T15:38:12.447Z
+ticket file moved to docs/tickets/resolved/resurrect-blank-title-r7fc.md
+
+### note · agent:manager-4 · 2027-01-02T15:38:14.148Z
+cleanup: removed agent resurrect-fork, branch bridle/resurrect-fork
