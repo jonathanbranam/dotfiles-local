@@ -1,0 +1,4 @@
+# Added 2027-01-02 (dl-73em): this machine's git identity. gitconfig.local includes ~/.gitconfig.host.
+[user]
+  name = Jonathan Branam (dalek)
+  email = dev@branam.us

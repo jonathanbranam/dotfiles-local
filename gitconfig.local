@@ -8,11 +8,14 @@
   ff = only
 [alias]
   fixup = -c sequence.editor=: rebase -i --autosquash
-[user]
-  name = Jonathan Branam
-  email = jonathan.branam@gmail.com
+# Added 2027-01-02 (dl-73em): the git name and email are per machine, in ~/.gitconfig.host
+# (host-<name>/gitconfig.host), so this file carries no [user] block of its own
+[include]
+  path = ~/.gitconfig.host
+# Added 2027-01-02 (dl-73em): the global ignore is ~/.gitignore (this repo's gitignore) on every machine;
+# the old absolute macOS path was missing on Linux, so the ignores never applied there
 [core]
-  excludesfile = /Users/jbranam/.gitignore
+  excludesfile = ~/.gitignore
 [filter "lfs"]
   clean = git-lfs clean -- %f
   smudge = git-lfs smudge -- %f

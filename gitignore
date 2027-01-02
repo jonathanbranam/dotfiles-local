@@ -18,3 +18,7 @@ tmp/**/*
 Session.vim
 
 **/.claude/settings.local.json
+# Added 2027-01-02 (dl-73em): Obsidian vault settings, ignored on every machine
+.obsidian/
+# Added 2027-01-02 (dl-73em): Claude Code write-tracking scratch folder
+**/.claude/.cc-writes/

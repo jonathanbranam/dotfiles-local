@@ -42,6 +42,9 @@ Create `host-<name>/` with an `rcrc` (copy another host's, change `HOSTNAME` and
 `*.host` files, commit, then run the bootstrap above on that machine. To rename, `git mv` the folder, edit
 `HOSTNAME` in its `rcrc`, and re-run the bootstrap with the new name.
 
+Each host folder also has a `gitconfig.host` with that machine's git `[user]` name and email (linked to
+`~/.gitconfig.host`, which `gitconfig.local` includes). A new machine needs one too.
+
 ## Dalek
 
 ```
