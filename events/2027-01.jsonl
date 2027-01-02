@@ -6,3 +6,5 @@
 {"actor":"agent:manager-4","at":"2027-01-02T15:37:09.856848244Z","from":"planned","task":"dl-r7fc","to":"built"}
 {"actor":"agent:manager-4","at":"2027-01-02T15:38:12.430012725Z","from":"built","task":"dl-r7fc","to":"integrated"}
 {"actor":"agent:manager-4","at":"2027-01-02T15:40:37.818494364Z","from":"open","task":"dl-73em","to":"planned"}
+{"actor":"agent:manager-4","at":"2027-01-02T15:42:31.293743721Z","from":"claimed","task":"dl-73em","to":"integrated"}
+{"actor":"human","at":"2027-01-02T15:42:38.748Z","from":"","task":"dl-rkcy","to":"pending"}
