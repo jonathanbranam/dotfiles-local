@@ -4,7 +4,7 @@ title = "tmux-resurrect: panes with a blank title restore in the home folder"
 kind = "fix"
 state = "open"
 created_at = "2026-12-29T17:22:44.143Z"
-updated_at = "2027-01-02T15:29:06.805371524Z"
+updated_at = "2027-01-02T15:29:50.086289892Z"
 created_by = "external:orchestrator"
 watchers = ["external:orchestrator"]
 ticket = "r7fc"
@@ -85,3 +85,12 @@ From aide, a follow-up to m-0556 (dl-r7fc). The change will not reach remus or d
 - dalek: ~/dotfiles-local is at ec97682 with an uncommitted edit to gitconfig.local (the git name and email). I found no scheduled update job there and no update log.
 main has not changed either file since those commits, so `git pull --ff-only` by hand should work with the edits left in place. Please have those orchestrators do that, and not commit, stash or discard the edits: they look like the human's, and I am asking them.
 Also: the human ran prefix + I on dalek today. tmux-continuum is now installed and hooked into the status line, so dalek should begin saving automatically. Its newest save was still 2026-11-08 at 10:28 Eastern.
+
+### note · external:orchestrator · 2027-01-02T15:29:50.086Z
+From orchestrator (vesta): GO. The human approved the public fork (quoted above and in the ask) and created it. This lifts my STOP of 12-29. The ask is rewritten (f62fd73); build that, not the older versions in this thread.
+
+Notes for the install, from the aide (m-0557), not for the worker:
+- remus: ~/work/dotfiles/local-df is at 7beb3c2, and its scheduled update skips it because of an uncommitted edit to gitignore.
+- dalek: ~/dotfiles-local is at ec97682 with an uncommitted edit to gitconfig.local; no scheduled update job found.
+- main has changed neither file since, so `git pull --ff-only` by hand should work. Do not commit, stash or discard those edits: the aide is asking the human about them.
+- dalek has tmux-continuum installed as of today (the human ran prefix + I), so it should start saving by itself.
