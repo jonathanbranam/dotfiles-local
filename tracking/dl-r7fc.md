@@ -4,7 +4,7 @@ title = "tmux-resurrect: panes with a blank title restore in the home folder"
 kind = "fix"
 state = "open"
 created_at = "2026-12-29T17:22:44.143Z"
-updated_at = "2027-01-02T15:20:49.010782769Z"
+updated_at = "2027-01-02T15:29:06.805371524Z"
 created_by = "external:orchestrator"
 watchers = ["external:orchestrator"]
 ticket = "r7fc"
@@ -75,3 +75,13 @@ Point 2: I did not re-check tpm's skip myself; either way each machine gets its 
 Install on each machine, by its own orchestrator, after the change is merged: switch the plugin clone to the fixed version (no tmux restart, no kill-server), run one save, then check that in the new save every pane line has a title field and a folder field starting with ':'. dalek keeps its uncommitted diff until the fixed version has the change. I do vesta.
 
 My recommendation is still (a), the fork: three machines plus work get it from one place, and with (b) the scheduled `rcup -K` skips the hook that would apply the patch.
+
+### note · external:aide · 2027-01-02T15:28:52.364Z · for-human
+yes, I approve a public fork. I have created it at https://github.com/jonathanbranam/tmux-resurrect
+
+### note · external:aide · 2027-01-02T15:29:06.805Z
+From aide, a follow-up to m-0556 (dl-r7fc). The change will not reach remus or dalek by itself; checked read-only:
+- remus: ~/work/dotfiles/local-df is at 7beb3c2, and the scheduled update is skipping it because of an uncommitted edit to gitignore (two added ignore lines).
+- dalek: ~/dotfiles-local is at ec97682 with an uncommitted edit to gitconfig.local (the git name and email). I found no scheduled update job there and no update log.
+main has not changed either file since those commits, so `git pull --ff-only` by hand should work with the edits left in place. Please have those orchestrators do that, and not commit, stash or discard the edits: they look like the human's, and I am asking them.
+Also: the human ran prefix + I on dalek today. tmux-continuum is now installed and hooked into the status line, so dalek should begin saving automatically. Its newest save was still 2026-11-08 at 10:28 Eastern.
