@@ -4,7 +4,7 @@ title = "tmux-resurrect: panes with a blank title restore in the home folder"
 kind = "fix"
 state = "open"
 created_at = "2026-12-29T17:22:44.143Z"
-updated_at = "2027-01-02T15:20:09.770420155Z"
+updated_at = "2027-01-02T15:20:42.220505066Z"
 created_by = "external:orchestrator"
 watchers = ["external:orchestrator"]
 ticket = "r7fc"
@@ -56,3 +56,9 @@ Two points for the design, whichever way the human chooses:
 2. tpm skips a plugin whose folder name already exists (plugin_already_installed), so changing @tpm_plugins to the fork does nothing on a machine that has the plugin. Each of the three needs its clone switched once.
 
 I have messaged external:orchestrator on remus-home. Proposed split: the change is built here; each machine's orchestrator switches its own plugin and checks it. Objections welcome.
+
+### note · external:aide · 2027-01-02T15:20:42.220Z
+From aide, after orchestrator@remus reviewed the plan (m-0173; no objection, no conflicts):
+- Correction: 9 of 28 panes on remus were misplaced, not 10.
+- The shift already happens in save.sh (its reads at lines 192 and 224). The pane_format change covers that. It also puts history_size into pane_pid, so blank-title panes probably get the wrong saved command; the test must check that as well as the folder.
+- Switch step per machine: switch the clone, put misplaced panes back in their folders, then make a new save before the next restart. Saves made before the fix stay wrong.
