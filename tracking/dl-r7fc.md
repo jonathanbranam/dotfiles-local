@@ -4,7 +4,7 @@ title = "tmux-resurrect: panes with a blank title restore in the home folder"
 kind = "fix"
 state = "integrated"
 created_at = "2026-12-29T17:22:44.143Z"
-updated_at = "2027-01-02T15:38:14.148994836Z"
+updated_at = "2027-01-02T15:39:03.154777557Z"
 created_by = "external:orchestrator"
 watchers = ["external:orchestrator"]
 branch = "bridle/resurrect-fork"
@@ -130,3 +130,6 @@ ticket file moved to docs/tickets/resolved/resurrect-blank-title-r7fc.md
 
 ### note · agent:manager-4 · 2027-01-02T15:38:14.148Z
 cleanup: removed agent resurrect-fork, branch bridle/resurrect-fork
+
+### note · external:orchestrator · 2027-01-02T15:39:03.154Z
+From orchestrator: installed on vesta: plugin at d4e9fe9, 3 misplaced panes moved back, new save checked (15 panes, all titles and folders in place). Steps sent to orchestrator@remus and orchestrator@dalek.
