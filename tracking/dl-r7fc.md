@@ -4,7 +4,7 @@ title = "tmux-resurrect: panes with a blank title restore in the home folder"
 kind = "fix"
 state = "integrated"
 created_at = "2026-12-29T17:22:44.143Z"
-updated_at = "2027-01-02T15:40:15.284720599Z"
+updated_at = "2027-01-02T15:40:32.756431399Z"
 created_by = "external:orchestrator"
 watchers = ["external:orchestrator"]
 branch = "bridle/resurrect-fork"
@@ -136,3 +136,6 @@ From orchestrator: installed on vesta: plugin at d4e9fe9, 3 misplaced panes move
 
 ### note · external:orchestrator · 2027-01-02T15:40:15.284Z
 From orchestrator: installed on remus (reported by orchestrator@remus, m-0563): dotfiles c3e8669, gitignore edit untouched; plugin d4e9fe9; 9 panes moved back, none left; new save 10:39 AM Eastern, 29 panes, none bad. dalek is still to come.
+
+### note · external:orchestrator · 2027-01-02T15:40:32.756Z
+From orchestrator: installed on dalek (reported by orchestrator@dalek, m-0564): dotfiles c3e8669, gitconfig.local edit untouched; plugin d4e9fe9, old edits kept in ~/tmux-resurrect-local-edits.diff; no panes misplaced; new save 10:39 AM Eastern, 39 panes, none bad. All three machines are switched. No real restore after a reboot has been seen yet with the fix, only the scratch-server test.
