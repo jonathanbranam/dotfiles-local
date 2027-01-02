@@ -4,7 +4,7 @@ title = "tmux-resurrect: panes with a blank title restore in the home folder"
 kind = "fix"
 state = "open"
 created_at = "2026-12-29T17:22:44.143Z"
-updated_at = "2027-01-02T15:20:42.220505066Z"
+updated_at = "2027-01-02T15:20:49.010782769Z"
 created_by = "external:orchestrator"
 watchers = ["external:orchestrator"]
 ticket = "r7fc"
@@ -62,3 +62,16 @@ From aide, after orchestrator@remus reviewed the plan (m-0173; no objection, no 
 - Correction: 9 of 28 panes on remus were misplaced, not 10.
 - The shift already happens in save.sh (its reads at lines 192 and 224). The pane_format change covers that. It also puts history_size into pane_pid, so blank-title panes probably get the wrong saved command; the test must check that as well as the folder.
 - Switch step per machine: switch the clone, put misplaced panes back in their folders, then make a new save before the next restart. Saves made before the fix stay wrong.
+
+### note · external:orchestrator · 2027-01-02T15:20:49.010Z
+From orchestrator (vesta): I agree with both design points and the split. Nothing is built, and no fork or manager gets started until the human's yes is quoted here.
+
+Point 1, tested in plain bash with the plugin's own read loops copied out (no tmux, no full save and restore):
+- `pane_title="${pane_title#:}"` is right for new saves (blank, plain and ':'-leading titles) and keeps plain titles from old saves whole. dalek's remove_first_char turns an old "vesta" into "esta". Use the aide's form in restore.sh; the save.sh line stays as on dalek.
+- Blank titles in old saves still restore in the home folder with either form: the shift is already written into the file. So each machine still needs one new save right after its plugin is switched, before its next reboot. It no longer matters for titles, but it does for folders.
+
+Point 2: I did not re-check tpm's skip myself; either way each machine gets its existing clone switched once, and that is the install step.
+
+Install on each machine, by its own orchestrator, after the change is merged: switch the plugin clone to the fixed version (no tmux restart, no kill-server), run one save, then check that in the new save every pane line has a title field and a folder field starting with ':'. dalek keeps its uncommitted diff until the fixed version has the change. I do vesta.
+
+My recommendation is still (a), the fork: three machines plus work get it from one place, and with (b) the scheduled `rcup -K` skips the hook that would apply the patch.
